@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Bangalore Pincode Explorer</title>
+<meta name="description" content="Look up any Bengaluru postal code and the locality it serves." />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=IBM+Plex+Mono:wght@500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<header class="hero">
+  <div class="hero-inner">
+    <p class="eyebrow">India Post &middot; PIN 560xxx &ndash; extended range</p>
+    <h1 class="title">Bangalore<br />Pincode Explorer</h1>
+    <p class="tagline">Every card below is a locality served by Bengaluru's postal network. Search a PIN, an area, or a landmark to find your way.</p>
+
+    <form id="search-form" class="search-bar" role="search">
+      <label for="search-input" class="sr-only">Search by pincode, area, or landmark</label>
+      <span class="search-icon" aria-hidden="true">&#9906;</span>
+      <input
+        id="search-input"
+        type="text"
+        inputmode="search"
+        autocomplete="off"
+        placeholder="Try &ldquo;Koramangala&rdquo;, &ldquo;560066&rdquo;, or &ldquo;Metro&rdquo;&hellip;"
+      />
+      <span id="result-count" class="result-count" aria-live="polite"></span>
+    </form>
+
+    <div id="zone-tabs" class="zone-tabs" role="tablist" aria-label="Filter by postal zone">
+      <button class="zone-tab is-active" data-zone="" role="tab" aria-selected="true">All zones</button>
+    </div>
+  </div>
+</header>
+
+<main class="main">
+  <div id="grid" class="grid" aria-live="polite"></div>
+  <div id="empty-state" class="empty-state" hidden>
+    <p class="empty-mark">&#9908;</p>
+    <p>No locality matches that search. Try a different PIN, area name, or landmark.</p>
+  </div>
+  <div id="loading-state" class="loading-state">
+    <p>Loading the registry&hellip;</p>
+  </div>
+</main>
+
+<footer class="footer">
+  <p>Data is a curated, best-effort sample of well-known Bengaluru localities &mdash; not an official India Post feed. Spot an error? Open a PR.</p>
+</footer>
+
+<script src="app.js"></script>
+</body>
+</html>
